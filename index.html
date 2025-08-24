@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ashwani’s — Premium Restaurant</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Swiper (slider) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js" defer></script>
+
+  <!-- Vanilla-tilt -->
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js" defer></script>
+
+  <!-- Main JS -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo-mark">A</div>
+        <div class="brand-text">
+          <div class="brand-title">Ashwani’s</div>
+          <div class="brand-sub">Restaurant</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero-section">
+    <div class="hero-left">
+      <h1 class="hero-title">Taste the <span class="accent">Magic</span> at <span class="ashwani">Ashwani’s</span></h1>
+      <div class="typing" id="typing"></div>
+      <p class="hero-sub">Handcrafted flavors • Seasonal ingredients • Memorable moments</p>
+      <div class="hero-ctas">
+        <button class="btn primary" id="exploreBtn">Explore Menu</button>
+        <button class="btn ghost" id="reserveBtn">Reserve Table</button>
+      </div>
+
+      <div class="stats">
+        <div><strong>5000+</strong><span>Happy Guests</span></div>
+        <div><strong>10+</strong><span>Awards</span></div>
+        <div><strong>25</strong><span>Signature Dishes</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right" id="heroParallax">
+      <!-- Swiper -->
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1600')"></div>
+          <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1543332164-94b2b3f9b1c7?w=1600')"></div>
+          <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1600')"></div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+
+      <div class="badge badge-1">Chef Special</div>
+      <div class="badge badge-2">Fresh Today</div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="section">
+    <div class="container">
+      <h2 class="section-title">Our Menu</h2>
+      <p class="section-sub">Filters + animated 3D cards</p>
+
+      <div class="filters">
+        <button class="filter active" data-cat="all">All</button>
+        <button class="filter" data-cat="veg">Veg</button>
+        <button class="filter" data-cat="non-veg">Non-Veg</button>
+        <button class="filter" data-cat="dessert">Dessert</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section alt">
+    <div class="container about-grid">
+      <div class="about-card tilt" data-tilt data-tilt-max="12" data-tilt-speed="600">
+        <h2>About Ashwani’s</h2>
+        <p>We believe every meal should be an experience. Our chefs use seasonal produce and classic techniques — with modern plating.</p>
+        <ul class="about-list">
+          <li>Farm-to-table ingredients</li>
+          <li>Open kitchen with live station</li>
+          <li>Private dining & events</li>
+        </ul>
+        <button class="btn primary" id="menuCTA">See Full Menu</button>
+      </div>
+
+      <div class="about-media tilt" data-tilt data-tilt-glare="true" data-tilt-max="10" data-tilt-speed="600">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=900" alt="kitchen">
+        <div class="play">▶</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section alt">
+    <div class="container contact-wrap">
+      <div class="contact-left">
+        <h2>Contact & Reservation</h2>
+        <p>For bookings call <strong>+91 90000 00000</strong> or fill the form.</p>
+        <div class="contact-info">
+          <div><strong>Open:</strong> 11:00 — 23:00</div>
+          <div><strong>Address:</strong> Ashwani Street, Food City</div>
+        </div>
+        <div class="socials">
+          <a href="#" aria-label="instagram">IG</a>
+          <a href="#" aria-label="facebook">FB</a>
+        </div>
+      </div>
+
+      <form id="contactForm" class="contact-form" novalidate>
+        <input type="text" id="name" placeholder="Your name" required>
+        <input type="email" id="email" placeholder="Your email" required>
+        <input type="tel" id="phone" placeholder="Phone (optional)">
+        <textarea id="message" placeholder="Message / Reservation details" rows="5" required></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Send Message</button>
+          <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+        </div>
+
+        <div id="formStatus" class="form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Ashwani’s Restaurant</div>
+      <div class="small">Made with ❤️ by Ashwani</div>
+    </div>
+  </footer>
+
+  <!-- IMAGE MODAL -->
+  <div id="imgModal" class="img-modal" aria-hidden="true">
+    <div class="modal-inner">
+      <button id="modalClose" class="modal-close" aria-label="close">✕</button>
+      <img id="modalImg" src="" alt="gallery image">
+      <div id="modalCaption"></div>
+    </div>
+  </div>
+
+</body>
+</html>
